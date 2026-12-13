@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Удобный трекер учебных задач и подготовки к сессии."
+    />
+    <script>
+      try {
+        const appearance = JSON.parse(localStorage.getItem("session-study-appearance") || "null");
+        if (appearance && ["music", "glass", "light", "cyber"].includes(appearance.theme)) {
+          document.documentElement.dataset.theme = appearance.theme;
+        }
+      } catch (error) {
+        console.error("Не удалось восстановить оформление:", error);
+      }
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/app-icon-192.png" />
+    <title>Сессия — учебный трекер</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
